@@ -1,285 +1,450 @@
 <!DOCTYPE html>
 <html lang="it">
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Armadillo WMS è un sistema di gestione del magazzino (WMS) semplice e intuitivo, progettato per le piccole e medie imprese. Gestisci le tue scorte, traccia i movimenti e organizza i tuoi prodotti con facilità.">
-        <link rel="stylesheet" href="styles.css">
-        <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
-        <script src="https://kit.fontawesome.com/b078206658.js" crossorigin="anonymous"></script>
-        <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "@id": "https://armadillo-wms.github.io/#organization",
-              "name": "Armadillo WMS",
-              "description": "Soluzioni semplici per la gestione del magazzino",
-              "url": "https://armadillo-wms.github.io",
-              "logo": "https://armadillo-wms.github.io/images/armadillo.webp",
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "email": "armadillo.wms@gmail.com",
-                "areaServed": "IT",
-                "availableLanguage": ["Italian"]
-              }
-            },
-            {
-              "@type": "Service",
-              "name": "Sistema di Gestione Magazzino (WMS)",
-              "description": "Applicazione per la gestione del magazzino che supporta il controllo delle scorte, la tracciabilità dei movimenti e l’organizzazione dei prodotti",
-              "provider": {
-                "@id": "https://armadillo-wms.github.io/#organization"
-              },
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Armadillo WMS è un sistema di gestione del magazzino (WMS) semplice, veloce e mobile-first: gestisci giacenze, movimenti, scansione QR/Barcode, etichette Zebra e multi-azienda in tempo reale."
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://armadillo-wms.github.io/#organization",
+            "name": "Armadillo WMS",
+            "description": "Soluzioni semplici per la gestione del magazzino",
+            "url": "https://armadillo-wms.github.io",
+            "logo": "https://armadillo-wms.github.io/images/armadillo.webp",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "armadillo.wms@gmail.com",
               "areaServed": "IT",
-              "url": "https://armadillo-wms.herokuapp.com/login.html"
+              "availableLanguage": ["Italian"]
             }
-
-          ]
-          
-        }
-        </script>
-        <title>Armadillo WMS</title>
-        <link rel="shortcut icon" type="image/x-icon" href="./images/armadillo.webp">
-        
-        
-    </head>
-    <body style="font-family: 'Montserrat';">
-
-        <header>
-          <!--Navbar-->
-          <nav class="navbar border-bottom border-white navbar-expand-lg navbar-dark fixed-top scrolling-navbar">
-            <div class="container">
-              <a class="navbar-brand" href="#"><strong><img src="./images/armadillo.webp" loading="lazy" alt="logo Armadillo WMS" height="50"> ARMADILLO WMS</strong></a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                      <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link active" aria-current="page" href="https://armadillo-wms.herokuapp.com">Login</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#conctat">Contatti</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="documentazione.html">Documentazione</a>
-                    </li>
-                </ul>
-              </div>
-            </div>
-          </nav>
-          <!-- Navbar -->
-          <!-- Full Page Intro -->
-          <div alt="sfondo di un magazzino con scaffali" class="view" fetchpriority="high" style="background-image: url('./images/background.webp'); height:auto; background-repeat: no-repeat; background-size: cover; background-position: center center;">
-            <!-- Mask & flexbox options-->
-            
-            <div class="mask rgba-black-light align-items-center" style="background-color: rgba(211, 228, 248, 0.75)" >
-              <!-- Content -->
-              <div class="container">
-                <!--Grid row-->
-                <div class="row">
-                  <!--Grid column-->
-                  <div class="col-md-12 mb-4 white-text text-center">
-                    <h1 class="h1-reponsive fw-bold  font-weight-bold mb-0 pt-md-5 pt-5 wow fadeInDown" style="color: #102030;" data-wow-delay="0.3s"><strong><br><br>GESTIONE MAGAZZINO
-                      <small style="color: #4b4a4a;"><br><br>SEMPLICE</small>
-                      <small class="fst-italic" style="color: #4b4a4a;"><br>come dovrebbe essere</small></strong></h1>
-            
-                    <hr class="hr-light my-4 wow fadeInDown" data-wow-delay="0.4s">
-                    <h5 class="text-uppercase mb-4 white-text wow fadeInDown" style="color: #102030;" data-wow-delay="0.4s"><strong>ARMADILLO WMS</strong></h5>
-                    
-                  </div>
-                  <!--Grid column-->
-                </div>
-                <!--Grid row-->
-              </div>
-              <!-- Content -->
-            </div>
-            <!-- Mask & flexbox options-->
+          },
+          {
+            "@type": "Service",
+            "name": "Sistema di Gestione Magazzino (WMS)",
+            "description": "Applicazione web e mobile-first per la gestione del magazzino: giacenze, movimenti, analisi, scansione QR/Barcode, stampe Zebra e multi-azienda",
+            "provider": {
+              "@id": "https://armadillo-wms.github.io/#organization"
+            },
+            "areaServed": "IT",
+            "url": "https://armadillo-wms.fly.dev/login.html"
+          }
+        ]
+      }
+    </script>
+    <title>Armadillo WMS — Gestione Magazzino Semplice</title>
+    <link rel="shortcut icon" type="image/x-icon" href="./images/armadillo.webp" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark fixed-top docs-navbar">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img
+              src="./images/armadillo.webp"
+              alt="Logo Armadillo WMS"
+              height="38"
+            />
+            <span>ARMADILLO WMS</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Apri menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="documentazione.html">Documentazione</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contatti">Contatti</a>
+              </li>
+              <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                <a
+                  class="btn btn-primary btn-sm px-3 fw-semibold"
+                  href="https://armadillo-wms.fly.dev"
+                >
+                  <i class="bi bi-box-arrow-in-right me-1"></i>Accedi all'App
+                </a>
+              </li>
+            </ul>
           </div>
-          <!-- Full Page Intro -->
-        </header>
-        <!-- Main navigation -->
-        <!--Main Layout-->
-        <main>
+        </div>
+      </nav>
+
+      <div class="hero-banner" role="img" aria-label="Sfondo di un magazzino con scaffali">
+        <div class="hero-overlay">
           <div class="container text-center">
-            <!--Grid row-->
+            <span class="badge rounded-pill text-bg-primary mb-3 px-3 py-2">
+              Nuova Versione 5.0 · Interfaccia Mobile-First &amp; Scanner QR/Barcode
+            </span>
+            <h1 class="display-4 fw-bold text-dark mb-3">
+              GESTIONE MAGAZZINO<br />
+              <span class="text-primary">SEMPLICE</span>,
+              <span class="fst-italic fw-semibold text-secondary">come dovrebbe essere</span>
+            </h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 700px">
+              Controlla le scorte in tempo reale da PC, tablet o smartphone, scansiona le
+              etichette QR e Barcode direttamente dalla fotocamera e traccia ogni movimento.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="https://armadillo-wms.fly.dev" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Vai al Login
+              </a>
+              <a href="documentazione.html" class="btn btn-outline-dark btn-lg px-4">
+                <i class="bi bi-book me-2"></i>Leggi la Documentazione
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
 
-              <div class="container my-5">
-                <div class="row">
-                  <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
-                    <!-- Card -->
-                    <div
-                         class="bg-image card shadow-1-strong"
-                         style="background-image: url('./images/citynigth.webp');"
-                    >
-                      <div class="mask" style="background-color: rgba(25, 9, 9, 0.6);">
-                        <div class="card-body text-white">
-                          <h4 class="card-title fw-bold">Che cos'è</h4>
-                          <p class="card-text">
-                            Armadillo wms è un semplice gestionale pensato per le piccole e medio imprese 
-                          </p>
-                          <br>
-                          
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Card -->
-                  </div>
-              
-                  <div class="col-lg-4 mb-4 mb-lg-0">
-                    <!-- Card -->
-                    <div
-                         class="bg-image card shadow-1-strong"
-                         style="background-image: url('./images/occhio.webp');"
-                    >
-                      <div class="mask" style="background-color: rgba(25, 9, 9, 0.75);">
-                        <div class="card-body text-white">
-                          <h4 class="card-title fw-bold">Perchè?</h4>
-                          <p class="card-text">
-                            Incrementa la produttività! Ti consentirà di eliminare i tempi persi a cercare articoli che non sono tracciati o sostituire i file excel
-                            con un gestionale accessibile in tempo reale da qualsiasi dispositivo, compreso il tuo smarphone o tablet
-                          </p>
-                          
-                        </div>
-                      </div> 
-                    </div>
-                    <!-- Card -->
-                  </div>
-              
-                  <div class="col-lg-4 mb-4 mb-lg-0">
-                    <!-- Card -->
-                    <div
-                        class="bg-image card shadow-1-strong"
-                        style="background-image: url('https://mdbootstrap.com/img/new/slides/033.jpg');">
-                        <div class="mask" style="background-color: rgba(25, 9, 9, 0.9);"></div>                       
-                      <div class="card-body text-white">
-                        <h4 class="card-title fw-bold">Chi lo può usare</h4>
-                        <p class="card-text">
-                          Veloce ed intuitivo, può essere facilmente utilizzato da chiunque
-                        </p>
-                        
-                      </div>
-                    </div>
-                    <!-- Card -->
-                  </div>
-                </div>
-              </div>
-
-
-
-
-
-
-              <div class="container my-2">
-                <div class="row">
-                  <hr>
-                  <h2 class="h2-reponsive text-center white-text text-uppercase font-weight-bold mb-4 pb-md-3 pt-3 wow fadeInDown text-secondary" data-wow-delay="0.3s">
-                    <small class="text-dark"><strong>la parola chiave: </small>semplicità</strong>  
-                  </h2>
-                  <p class="text-center">Armadillo WMS è stato pensato per essere facilmente utilizzabile. Questo grazie ad un interfaccia utente intuitiva ed essenziale che comprende tutto il necessario al tracciamento dei tuoi articoli, 
-                    aumentando così la produttività.
+    <main class="py-5">
+      <!-- 3 card introduttive -->
+      <section class="container mb-5">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div
+              class="card feature-photo-card h-100 shadow-sm"
+              style="background-image: url('./images/citynigth.webp')"
+            >
+              <div class="mask p-4">
+                <div class="text-white">
+                  <h2 class="h4 fw-bold mb-2">Che cos'è</h2>
+                  <p class="mb-0 small">
+                    Armadillo WMS è un gestionale di magazzino in cloud pensato per le piccole
+                    e medie imprese: leggero, immediato e accessibile senza installazioni complesse.
                   </p>
                 </div>
-
-                <div class="row my-4 d-flex justify-content-center">
-
-                  
-                  <div class="card text-white col-lg-4 mb-5  mb-lg-0 mr-3 " style="background-color: #102030; width: 23rem;">
-                  
-                    <div class="bg-image hover-overlay mt-3 " data-mdb-ripple-color="light">
-                      <img alt="vista creazione postazioni" src="./images/postazioni.webp" loading="lazy" class="img-fluid"/>
-                      <a href="#!">
-                        <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                      </a>
-                    </div>
-                    <div class="card-body">
-                      <h5 class="card-title">Postazioni</h5>
-                      <p class="card-text">Noi creiamo il software tu organizzi: nessuno conosce la tua azienda meglio di te,
-                        per questo motivo ti lasciamo decidere come creare le postazioni che più ritieni opportune (scaffali, magazzini dislocati, codici identificativi...)
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="card text-white col-lg-4 mb-5 mx-2 mb-lg-0 "style="background-color: #102030; width: 23rem;">
-                    <div class="bg-image hover-overlay ripple mt-3" data-mdb-ripple-color="light">
-                      <img alt="vista creazione articoli" src="./images/articoli.webp" loading="lazy" class="img-fluid"/>
-                      <a href="#!">
-                        <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                      </a>
-                    </div>
-                    <div class="card-body">
-                      <h5 class="card-title">Articoli</h5>
-                      <p class="card-text">Anche la gestione degli articoli resta a vostra discreazione: crea un codice aziendale interno o utilizza direttamente i codici della casa produttrice</p>
-                      
-                    </div>
-                  </div>
-
-                  <div class="card  text-white col-lg-4 mb-5  mb-lg-0 " style="background-color: #102030; width: 23rem;">
-                    <div class="bg-image hover-overlay ripple mt-3" data-mdb-ripple-color="light">
-                      <img alt="vista giacenza articoli" src="./images/giacenza.webp" loading="lazy" class="img-fluid"/>
-                      <a href="#!">
-                        <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                      </a>
-                    </div>
-                    <div class="card-body">
-                      <h5 class="card-title">Giacenza</h5>
-                      <p class="card-text">Filtra liberamente per codice, descrizione dell'articolo e postazione.</p>
-                      
-                    </div>
-                  </div>
-
-                </div>
-            
-
-            
               </div>
-          </div>
-        </main>
-        <!--Main Layout-->
-     <!-- Footer -->
-    <footer class=" text-center text-lg-start bg-light text-muted " >
-      
-      <!-- Section: Links  -->
-      <section id="conctat" class="text-white py-1" style="background-color: #102030;">
-        <div class="container text-center text-md-start mt-5">
-          <!-- Grid row -->
-          <div class="row mt-3">
-            <!-- Grid column -->
-            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-              <!-- Content -->
-              <h6 class="text-uppercase fw-bold mb-4">
-                <img alt="logo armadillo WMS" src="./images/armadillo.webp" loading="lazy" alt="..." height="40"> Armadillo WMS
-              </h6>
-              <p>
-                Contattaci per ulteriori informazioni ed ottenere un account prova di 60 giorni.
-              </p>
             </div>
-          
-            <!-- Grid column -->
-            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-              <!-- Links -->
-              <h6 class="text-uppercase fw-bold mb-4">CONTATTI</h6>
-              <p><i class="fas fa-home me-3"></i> Torre Boldone, BG 24020, IT</p>
-              <p>
-                
-                <a href="mailto:armadillo.wms@gmail.com" style="color: inherit; text-decoration:none;"  ><i class="fas fa-envelope me-3"></i>armadillo.wms@gmail.com</a>  
-              </p>
-            </div>
-            <!-- Grid column -->
           </div>
-          <!-- Grid row -->
+
+          <div class="col-lg-4">
+            <div
+              class="card feature-photo-card h-100 shadow-sm"
+              style="background-image: url('./images/occhio.webp')"
+            >
+              <div class="mask p-4">
+                <div class="text-white">
+                  <h2 class="h4 fw-bold mb-2">Perché sceglierlo</h2>
+                  <p class="mb-0 small">
+                    Elimina fogli Excel disallineati e perdite di tempo: giacenze, movimenti,
+                    etichette e report sono sempre aggiornati in tempo reale su qualsiasi
+                    dispositivo, anche in modalità scura e con una sola mano su smartphone.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div
+              class="card feature-photo-card h-100 shadow-sm"
+              style="background-image: url('./images/background.webp')"
+            >
+              <div class="mask p-4">
+                <div class="text-white">
+                  <h2 class="h4 fw-bold mb-2">Chi lo può usare</h2>
+                  <p class="mb-0 small">
+                    Veloce e intuitivo: ogni operatore può registrare carichi, scarichi,
+                    spostamenti e inquadrare QR code o barcode in pochi secondi fin dal primo giorno.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      <!-- Section: Links  -->
-    
+
+      <!-- Funzionalità v5.0 -->
+      <section class="container mb-5">
+        <div class="text-center mb-4">
+          <h2 class="h2 fw-bold text-dark text-uppercase">
+            Tutte le funzionalità di Armadillo WMS
+          </h2>
+          <p class="text-secondary mx-auto" style="max-width: 720px">
+            Un'interfaccia rinnovata pensata sia per la postazione desktop che per l'uso
+            rapido tra gli scaffali del magazzino.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-primary bg-opacity-10 text-primary">
+                  <i class="bi bi-qr-code-scan"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Scanner QR &amp; Barcode</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Bottone rapido sempre accessibile dalla barra in alto: inquadra l'etichetta con
+                la fotocamera dello smartphone (o usa una pistola barcode USB/Bluetooth) per
+                filtrare istantaneamente giacenza e movimenti.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-info bg-opacity-10 text-info">
+                  <i class="bi bi-boxes"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Giacenze in Tempo Reale</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Filtra con ricerca AJAX per articolo e postazione, regola le quantità con i
+                pulsanti rapidi <strong>+/-</strong>, sposta le scorte tra ubicazioni, invia
+                report email o avvia la stampa etichette.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-success bg-opacity-10 text-success">
+                  <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Movimenti &amp; Analisi</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Storico completo di creazioni, carichi, scarichi, rettifiche e spostamenti.
+                Include KPI immediati, classifica Top 10 articoli, volumi per UdM, attività per
+                utente, andamento giornaliero ed export CSV.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-warning bg-opacity-10 text-warning">
+                  <i class="bi bi-upc-scan"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Articoli &amp; Postazioni</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Anagrafiche veloci con ricerca istantanea e paginazione lato server anche su
+                migliaia di codici, unità di misura personalizzate ed esportazione CSV filtrata.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-danger bg-opacity-10 text-danger">
+                  <i class="bi bi-printer"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Stampe Etichette Zebra</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Invia richieste di stampa etichette con codice articolo, descrizione, postazione
+                e QR Code direttamente dalle giacenze, monitorando la coda e gli esiti dalla
+                sezione dedicata.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="docs-icon-box bg-secondary bg-opacity-10 text-secondary">
+                  <i class="bi bi-phone"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-0">Mobile-First, Tema Dark &amp; Multi-Azienda</h3>
+              </div>
+              <p class="text-secondary small mb-0">
+                Layout adattivo con barra inferiore su smartphone, tabelle trasformate in card
+                tattili, tema Chiaro/Scuro sincronizzato, gestione multi-azienda, ruoli utente e
+                backup su Google Drive.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anteprima schermate principali -->
+      <section class="container">
+        <hr class="mb-5" />
+        <div class="text-center mb-4">
+          <h2 class="h3 fw-bold text-dark">Uno sguardo alla nuova interfaccia</h2>
+          <p class="text-secondary small">
+            Scopri tutte le guide passo-passo nella pagina di <a href="documentazione.html">Documentazione</a>.
+          </p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Dashboard Home Armadillo WMS"
+                src="./images/homeDashboard.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+              />
+              <h3 class="h5 fw-bold">Dashboard Home</h3>
+              <p class="text-secondary small mb-0">
+                Accesso immediato a tutte le sezioni operative e al bottone rapido di scansione.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Schermata Giacenza Armadillo WMS"
+                src="./images/giacenza.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+              />
+              <h3 class="h5 fw-bold">Giacenza</h3>
+              <p class="text-secondary small mb-0">
+                Filtra per articolo, postazione o QR code e movimenta le scorte in un tap.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Scanner QR e Barcode Armadillo WMS"
+                src="./images/scannerQr.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+              />
+              <h3 class="h5 fw-bold">Scanner QR &amp; Barcode</h3>
+              <p class="text-secondary small mb-0">
+                Inquadra l'etichetta con la fotocamera o spara con pistola USB/Bluetooth.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Movimenti e Analisi Armadillo WMS"
+                src="./images/movimenti.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+              />
+              <h3 class="h5 fw-bold">Movimenti &amp; Analisi</h3>
+              <p class="text-secondary small mb-0">
+                Storico completo con KPI, statistiche dettagliate ed esportazione CSV.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Giacenza in Dark Mode Armadillo WMS"
+                src="./images/giacenzaDark.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+              />
+              <h3 class="h5 fw-bold">Tema Scuro (Dark Mode)</h3>
+              <p class="text-secondary small mb-0">
+                Palette dedicata ad alto contrasto ideale in ambienti poco illuminati.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="docs-card p-3 h-100 text-center">
+              <img
+                alt="Vista Mobile Armadillo WMS"
+                src="./images/giacenzaMobile.webp"
+                loading="lazy"
+                class="img-fluid rounded border mb-3"
+                style="max-height: 240px; object-fit: cover; object-position: top"
+              />
+              <h3 class="h5 fw-bold">Ottimizzato per Mobile</h3>
+              <p class="text-secondary small mb-0">
+                Card tattili senza scroll orizzontale, filtri collassabili e barra inferiore.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contatti" class="docs-footer py-5 mt-4">
+      <div class="container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img
+                alt="Logo Armadillo WMS"
+                src="./images/armadillo.webp"
+                loading="lazy"
+                height="36"
+              />
+              <span class="fw-bold text-white text-uppercase">Armadillo WMS</span>
+            </div>
+            <p class="small mb-0" style="max-width: 420px">
+              Contattaci per ulteriori informazioni o per richiedere un account di prova gratuito
+              di 60 giorni.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <h6 class="text-uppercase fw-bold text-white mb-3">Contatti</h6>
+            <p class="small mb-1">
+              <i class="bi bi-geo-alt me-2"></i>Torre Boldone, BG 24020, IT
+            </p>
+            <p class="small mb-1">
+              <i class="bi bi-envelope me-2"></i
+              ><a href="mailto:armadillo.wms@gmail.com" class="text-reset text-decoration-none"
+                >armadillo.wms@gmail.com</a
+              >
+            </p>
+            <p class="small mb-0">
+              <i class="bi bi-globe me-2"></i
+              ><a href="https://armadillo-wms.fly.dev" class="text-reset text-decoration-none"
+                >https://armadillo-wms.fly.dev</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
     </footer>
-    </body>
+  </body>
 </html>

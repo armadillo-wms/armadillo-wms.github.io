@@ -1,349 +1,619 @@
 <!DOCTYPE html>
 <html lang="it">
-    <head>
-      <meta charset="UTF-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        
-        <script src="https://kit.fontawesome.com/b078206658.js" crossorigin="anonymous"></script>
-        <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-        
-        <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
-        
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
-        
-        <script src="./js/myscript.js"></script>
-
-        <title>Armadillo WMS</title>
-        <link rel="icon" type="image/x-icon" href="./images/armadillo.webp">
-    </head>
-
-    
-      
-
-    
-    <body style="font-family: 'Montserrat';">
-      <!--Navbar-->
-      <nav style="font-family: 'Montserrat';" class="navbar mobile-nofixed scrolling-navbar top-nav border-bottom border-white navbar-expand-lg navbar-dark fixed-top scrolling-navbar">
-        
-          <a class="navbar-brand" href="#"><strong><img src="./images/armadillo.webp" loading="lazy" alt="..." height="50"> ARMADILLO WMS</strong></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Documentazione ufficiale di Armadillo WMS: primo accesso, installazione PWA, scanner QR e barcode, giacenze, movimenti, analisi, articoli, postazioni, stampe Zebra e impostazioni."
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="./js/myscript.js" defer></script>
+    <title>Documentazione — Armadillo WMS</title>
+    <link rel="icon" type="image/x-icon" href="./images/armadillo.webp" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark fixed-top docs-navbar">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img
+              src="./images/armadillo.webp"
+              alt="Logo Armadillo WMS"
+              height="38"
+            />
+            <span>ARMADILLO WMS</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarDocs"
+            aria-controls="navbarDocs"
+            aria-expanded="false"
+            aria-label="Apri menu"
+          >
             <span class="navbar-toggler-icon"></span>
           </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ">
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="https://armadillo-wms.herokuapp.com">Login</a>
-                </li>
-                <li class="nav-item ">
-                  <a class="nav-link active" href="#conctat">Contatti</a>
-                </li>
-                <hr>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Accesso</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Account</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Postazioni</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">Articoli</a>
-                </li>
-                <li class="nav-item ">
-                  <a class="nav-link " href="#">Giacenza</a>
-                </li>
-                <li class="nav-item ">
-                  <a class="nav-link " href="#">Report</a>
-                </li>
-
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Dropdown
-                  </a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Action</a></li>
-                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                  </ul>
-                </li>
-                
-      
+          <div class="collapse navbar-collapse" id="navbarDocs">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="documentazione.html"
+                  >Documentazione</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contatti">Contatti</a>
+              </li>
+              <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                <a
+                  class="btn btn-primary btn-sm px-3 fw-semibold"
+                  href="https://armadillo-wms.fly.dev"
+                >
+                  <i class="bi bi-box-arrow-in-right me-1"></i>Accedi all'App
+                </a>
+              </li>
             </ul>
-            <form class="form-inline">
-              <div class="md-form my-0">
-                <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search">
-              </div>
-            </form>
           </div>
+        </div>
       </nav>
+    </header>
 
-      <div class="container">
-        <!--Grid row-->
-
-        <div class="row mb-5 " id="title">
-          <div class="col-md-12 mb-4 white-text text-center">
-            <h1 class="h1-reponsive fw-bold  fw-bold mb-2 pt-md-5 pt-5 wow fadeInDown" style="color: #102030;" data-wow-delay="0.3s"><strong><br><br>DOCUMENTAZIONE</h1>
-            <h5 class="h5-reponsive wow">In questa pagina potrai trovare tutto ciò che ti serve per iniziare ad utilizzare Armadillo WMS</h5> 
-           </div>    
-        </div>
-
-
-
-
-        <div class="row " >
-          <hr class="mb-3">
-          <button type="button text-center" class="btn btn-light" onclick="myFunction('primoAccesso')">
-            <h2 class="h2-reponsive text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow mb-0 " style="color: #102030;" data-wow-delay="0.3s">Primo Accesso <i class="fas fa-caret-down"></i></h2>
-            <p>Come accedere per la prima volta ed ottenere l'applicazione sul dekstop o la home del tuo smatphone</p>
-          </button>
-            
-          <div class="mt-4" id="primoAccesso" style="display:none ;">
-            <ul class="list-group mb-2">
-              <li class="list-group-item mt-3">
-                <h4 class="h5-reponsive fw-bold">Accedere al magazzino</h4>
-              </li>
-              <li class="list-group-item ">
-                <h6 class="fw-bold mt-2">Schermata Login</h6>
-                <img src="./images/loginPage.webp" class="img-fluid mt-2 border " alt="Responsive image">
-                <p class=" fw-normal mt-2">Dopo averci contattato otterrai un account di prova di 60 giorni con cui accedere al tuo magazzino virtuale.<br>
-                  Potrai accedere ai tuoi dati in ogni momento e da qualsiasi dispositivo, basta collegarsi all'indirizzo: <a  aria-current="page" href="https://armadillo-wms.herokuapp.com">https://armadillo-wms.herokuapp.com</a> ed inserire le tue credenziali.<br><br>
-                  Non hai ancora un' account? <a href="mailto:armadillo.wms@gmail.com?subject=Richiesta%20Utenza&amp;body=Inserire%20le%20qui%20le%20varie%20domande%20riguardanti%20richiesta%20di%20demo%2C%20sicurezza%20ecc..%0A" class="link-danger" target="_blank">Contattaci</a>
-                </p>
-              </li>
-            </ul>
-
-            <ul class="list-group mb-2">
-              <li class="list-group-item mt-3">
-                <h4 class="h5-reponsive fw-bold">Ottieni applicazione sul dekstop o sulla home dello smartphone</h4>
-              </li>
-              <li class="list-group-item">
-                <h6 class="fw-bold mt-2">Seleziona il browser che utilizzi</h6>
-
-                <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                  <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" >
-                  <label class="btn btn-outline-secondary" for="btnradio1" onclick="showBrowser('chrome')">Google Chrome <i class="fab fa-chrome"></i></label>
-                
-                  <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
-                  <label class="btn btn-outline-secondary" for="btnradio2" onclick="showBrowser('safari')">Safari <i class="fab fa-safari"></i></label>
-                
-                  <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
-                  <label class="btn btn-outline-secondary" for="btnradio3" onclick="showBrowser('edge')">Microsoft Edge <i class="fab fa-edge"></i></label>
-                </div>
-
-                <div id="chrome" style="display:none ;">
-                  <ul>
-                    <li class="list-group-item ">
-                      <h6 class="fw-bold mt-2">Da PC</h6>
-                      
-                      <p class=" fw-normal mt-2">In altro a destra cliccare  l'icona  <i class="fas fa-ellipsis-v"></i>, altri strumenti, crea scorciatoia, inserire il nome che preferisci e clicca crea </p><br>
-                      <img src="./images/creascorciatoiaChrome.webp" class="img-fluid mt-2 border " alt="Responsive image">
-                      <p class=" fw-normal">A qusto punto toverai l'icona di Armadillo WMS sul dekstop</p>
-                    </li>
-                    <li class="list-group-item">
-                      <h6 class="fw-bold mt-2">Da smartphone</h6>
-                      <p class=" fw-normal mt-2">In basso a destra cliccare  l'icona  <i class="fas fa-ellipsis-v"></i><br> <b>richiedi sito per dispositivi mobili</b>,<b> crea</b> e l'icona di Armadillo WMS apparirà nella home.
-                      
-                    </li>
-                  </ul>
-                </div>
-
-                <div id="safari" style="display:none ;">
-                  <ul>
-                    
-                    <li class="list-group-item">
-                      <h6 class="fw-bold mt-2">Da IPhone</h6>
-                      <p class=" fw-normal mt-2">In basso cliccare l'icona centrale </p>
-                      <img src="./images/safariMobileBar.webp" class="img-fluid mt-2 border " alt="Responsive image">
-                      <p class=" fw-normal mt-2" >clicca<b> Aggiungi alla schermata home</b> e l'icona di Armadillo WMS apparirà nella home.</p>
-                      
-                    </li>
-                  </ul>
-                </div>
-
-                <div id="edge" style="display:none ;">
-                  <ul>
-                    <li class="list-group-item ">                      
-                      <p class=" fw-normal mt-2">In altro a destra cliccare  l'icona  <i class="fas fa-ellipsis-v"></i>, altri strumenti, crea scorciatoia, inserire il nome che preferisci e clicca crea </p><br>
-                      <img src="./images/creascorciatoiaChrome.webp" class="img-fluid mt-2 border " alt="Responsive image">
-                      <p class=" fw-normal">A qusto punto toverai l'icona di Armadillo WMS sul dekstop</p>
-                    </li>
-                    
-                  </ul>
-                </div>
-
-                
-              </li>
-
-              
-              
-          </div>
-        </div>
-
-
-
-
-        <div class="row " >
-          <hr class="mb-3">
-          <button type="button text-center" class="btn btn-light" onclick="myFunction('GestioneAccount')">
-            <h2 class="h2-reponsive text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow mb-0 " style="color: #102030;" data-wow-delay="0.3s">Gestione Account <i class="fas fa-caret-down"></i></h2>
-            <p>work in progress</p>
-          </button>
-            
-          <div class="mt-4" id="GestioneAccount" style="display:none ;">
-            <ul class="list-group mb-2">
-              <li class="list-group-item mt-3">
-                <h4 class="h5-reponsive fw-bold">Accesso pannello di controllo dell'Account</h4>
-              </li>
-              <li class="list-group-item ">
-                <h6 class="fw-bold mt-2">In modalità dekstop</h6>
-                <img src="./images/gestioneAccountDekstop.webp" class="img-fluid mt-2" alt="Responsive image">
-                <p class=" fw-normal mt-2">In altro a destra cliccare la voce <b>Account</b></p>
-              </li>
-              <li class="list-group-item">
-                <h6 class="fw-bold mt-2">Da smartphone</h6>
-                <img src="./images/gestioneAccountMobile.webp" class="img-fluid mt-2" alt="Responsive image">
-                <p class=" fw-normal mt-2">Cliccare in altro a sinistra per espandere il menu(1) e cliccare la voce <b>Account</b>(2)</p>
-              </li>
-            </ul>
-
-            <ul class="list-group mb-2">
-              <li class="list-group-item mt-3">
-                <h4 class="h5-reponsive fw-bold">Pannello di controllo dell'Account</h4>
-              </li>
-              <li class="list-group-item">
-                <img src="./images/accountControlPanel.webp" class="img-fluid mt-2" alt="Responsive image">
-                <p class=" fw-normal mt-2">A sinistra, nel pannello di controllo ci sono i bottoni che permettono di gestire e cambiare i dati relativi al tuo account personale. A destra ci sono le informazioni relative al tuo account, il nomedell' azienda, la mail ed il ruolo.</p>
-              </li>
-              <li class="list-group-item">
-                <h6 class="fw-bold mt-2">Cambio Email</h6>
-                <img src="./images/PopupCambioMail.webp" class="img-fluid mt-2" alt="Responsive image">
-                <p class=" fw-normal mt-2">Selezionando Cambio Email, si aprirà un popup dal quale è possibile cambiare la mail con la quale si effettua l'accesso e a cui vengono inviati i report.</p>
-              </li>
-              <li class="list-group-item">
-                <h6 class="fw-bold mt-2">Cambio Password</h6>
-                <img src="./images/CambioPassPopUp.webp" class="img-fluid mt-2" alt="Responsive image">
-                <p class="fw-normal mt-2">Selezionando <b>Cambio Password</b>, si aprirà un popup di conferma e verrà inviata una mail con un link dal quale sarà possibile effettuare il cambio.</p>
-              </li>
-            </ul>  
-          </div>
-        </div>
-      
-
-      <div class="row">
-        <hr class="my-3">
-        <h2 class="h2-reponsive text-center text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow  " style="color: #102030;" data-wow-delay="0.3s">Postazioni</h2>
-
-        <p class="text-center fw-normal">work in progress
+    <main class="container py-5" style="margin-top: 4.5rem">
+      <div class="text-center mb-5">
+        <span class="badge rounded-pill text-bg-primary mb-2 px-3 py-2">
+          Guida completa · Versione 5.0
+        </span>
+        <h1 class="display-5 fw-bold text-dark">Documentazione Armadillo WMS</h1>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 720px">
+          Tutto quello che ti serve per iniziare subito a gestire magazzino, etichette QR,
+          movimenti e utenti da computer o smartphone.
         </p>
       </div>
-    </div>
 
-    <div class="row">
-      <hr>
-      <h2 class="h2-reponsive text-center text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow  " style="color: #102030;" data-wow-delay="0.3s">Articoli</h2>
-
-      <p class="text-center fw-normal">work in progress
-      </p>
-    </div>
-  </div>
-
-  <div class="row">
-    <hr>
-    <h2 class="h2-reponsive text-center text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow  " style="color: #102030;" data-wow-delay="0.3s">Giacenza</h2>
-
-    <p class="text-center fw-normal">work in progress
-    </p>
-  </div>
-</div>
-
-<div class="row">
-  <hr>
-  <h2 class="h2-reponsive text-center text-uppercase fw-bold mb-0 pb-md-3 pt-3 wow  " style="color: #102030;" data-wow-delay="0.3s">report</h2>
-
-  <p class="text-center fw-normal">work in progress
-  </p>
-</div>
-</div>
-      
-      
-      
-    
-      
-      
-      
-      
-      
-      
-    </body>
-
-    <footer style="font-family: 'Montserrat';" class=" text-center text-lg-start bg-light text-muted " >
-      
-        <!-- Section: Links  -->
-        <section id="conctat" class="text-white py-1" style="background-color: #102030;">
-          <div class="container text-center text-md-start mt-5">
-            <!-- Grid row -->
-            <div class="row mt-3">
-              <!-- Grid column -->
-              <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                <!-- Content -->
-                <h6 class="text-uppercase fw-bold mb-4">
-                  <img src="./images/armadillo.webp" loading="lazy" alt="..." height="40"> Armadillo WMS
-                </h6>
-                <p>
-                  Contattaci per ulteriori informazioni e creare un account di prova per 60 giorni.
-                </p>
-              </div>
-              <!-- Grid column -->
-            
-            
-              <!-- Grid column 
-              <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-              
-                <h6 class="text-uppercase fw-bold mb-4">
-                  Useful links
-                </h6>
-                <p>
-                  <a href="#!" class="text-reset">Pricing</a>
-                </p>
-                <p>
-                  <a href="#!" class="text-reset">Settings</a>
-                </p>
-                <p>
-                  <a href="#!" class="text-reset">Orders</a>
-                </p>
-                <p>
-                  <a href="#!" class="text-reset">Help</a>
-                </p>
-              </div>
-              Grid column -->
-            
-              <!-- Grid column -->
-              <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-                <!-- Links -->
-                <h6 class="text-uppercase fw-bold mb-4">CONTATTI</h6>
-                <p><i class="fas fa-home me-3"></i> Torre Boldone, BG 24020, IT</p>
-                <p>
-                  
-                  <a href="mailto:armadillo.wms@gmail.com" style="color: inherit; text-decoration:none;"  ><i class="fas fa-envelope me-3"></i>armadillo.wms@gmail.com</a>  
-                </p>
-                <p><i class="fas fa-phone me-3"></i><a  style="color: inherit; text-decoration:none;" href="tel:+ 39 345 784 7632">+ 39 345 784 7632</a></p>
-                
-              </div>
-              <!-- Grid column -->
+      <div class="row g-4">
+        <!-- Indice laterale -->
+        <aside class="col-lg-3">
+          <div class="docs-card p-3 docs-sidebar">
+            <div class="fw-bold small text-uppercase text-secondary mb-2 px-2">
+              Indice sezioni
             </div>
-            <!-- Grid row -->
+            <nav class="nav flex-column gap-1" aria-label="Indice documentazione">
+              <a class="nav-link" href="#primo-accesso"
+                ><i class="bi bi-door-open me-2"></i>1. Primo Accesso &amp; App</a
+              >
+              <a class="nav-link" href="#interfaccia"
+                ><i class="bi bi-grid-1x2 me-2"></i>2. Nuova Grafica &amp; Mobile</a
+              >
+              <a class="nav-link" href="#scansione-qr"
+                ><i class="bi bi-qr-code-scan me-2"></i>3. Scanner QR &amp; Barcode</a
+              >
+              <a class="nav-link" href="#giacenza"
+                ><i class="bi bi-boxes me-2"></i>4. Giacenza</a
+              >
+              <a class="nav-link" href="#movimenti"
+                ><i class="bi bi-arrow-left-right me-2"></i>5. Movimenti &amp; Analisi</a
+              >
+              <a class="nav-link" href="#articoli"
+                ><i class="bi bi-upc-scan me-2"></i>6. Articoli</a
+              >
+              <a class="nav-link" href="#postazioni"
+                ><i class="bi bi-geo-alt me-2"></i>7. Postazioni</a
+              >
+              <a class="nav-link" href="#stampe"
+                ><i class="bi bi-printer me-2"></i>8. Stampe &amp; Etichette</a
+              >
+              <a class="nav-link" href="#impostazioni"
+                ><i class="bi bi-gear me-2"></i>9. Impostazioni &amp; Backup</a
+              >
+            </nav>
           </div>
-        </section>
-        <!-- Section: Links  -->
-      
+        </aside>
+
+        <!-- Contenuto -->
+        <div class="col-lg-9 d-flex flex-column gap-4">
+          <!-- 1. Primo Accesso -->
+          <section id="primo-accesso" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-door-open text-primary me-2"></i>1. Primo Accesso e Installazione App
+            </h2>
+
+            <h3 class="h6 fw-bold mt-3">Accesso al magazzino</h3>
+            <p class="text-secondary">
+              Collegati a
+              <a href="https://armadillo-wms.fly.dev" class="fw-semibold"
+                >https://armadillo-wms.fly.dev</a
+              >
+              ed inserisci email e password ricevute. Nella schermata di login puoi visualizzare
+              temporaneamente la password con l'icona occhio, cambiare tema (Chiaro/Scuro) o
+              richiedere il ripristino tramite <strong>Password dimenticata?</strong>.
+            </p>
+            <img
+              src="./images/loginPage.webp"
+              class="img-fluid docs-screenshot mb-4"
+              alt="Schermata di login Armadillo WMS"
+            />
+
+            <h3 class="h6 fw-bold">Installa Armadillo WMS come App (PWA)</h3>
+            <p class="text-secondary small">
+              Seleziona il browser che utilizzi per vedere i passaggi rapidi:
+            </p>
+            <div class="btn-group mb-3" role="group" aria-label="Seleziona browser">
+              <input
+                type="radio"
+                class="btn-check"
+                name="btnradio"
+                id="btnradio1"
+                autocomplete="off"
+                checked
+              />
+              <label
+                class="btn btn-outline-primary btn-sm"
+                for="btnradio1"
+                onclick="showBrowser('chrome')"
+              >
+                <i class="bi bi-browser-chrome me-1"></i>Chrome
+              </label>
+
+              <input
+                type="radio"
+                class="btn-check"
+                name="btnradio"
+                id="btnradio2"
+                autocomplete="off"
+              />
+              <label
+                class="btn btn-outline-primary btn-sm"
+                for="btnradio2"
+                onclick="showBrowser('safari')"
+              >
+                <i class="bi bi-browser-safari me-1"></i>Safari (iPhone)
+              </label>
+
+              <input
+                type="radio"
+                class="btn-check"
+                name="btnradio"
+                id="btnradio3"
+                autocomplete="off"
+              />
+              <label
+                class="btn btn-outline-primary btn-sm"
+                for="btnradio3"
+                onclick="showBrowser('edge')"
+              >
+                <i class="bi bi-browser-edge me-1"></i>Edge
+              </label>
+            </div>
+
+            <div id="chrome" class="border rounded-3 p-3 bg-light">
+              <p class="fw-semibold mb-1">Da PC</p>
+              <p class="small text-secondary mb-2">
+                Clicca l'icona menu in alto a destra (<i class="bi bi-three-dots-vertical"></i
+                >) → <em>Salva e condividi / Altri strumenti</em> →
+                <strong>Installa / Crea scorciatoia</strong>.
+              </p>
+              <img
+                src="./images/creascorciatoiaChrome.webp"
+                class="img-fluid docs-screenshot mb-3"
+                alt="Creazione scorciatoia Chrome"
+              />
+              <p class="fw-semibold mb-1">Da Smartphone Android</p>
+              <p class="small text-secondary mb-0">
+                Apri il menu del browser (<i class="bi bi-three-dots-vertical"></i>) →
+                <strong>Aggiungi a schermata Home / Installa app</strong>.
+              </p>
+            </div>
+
+            <div id="safari" class="border rounded-3 p-3 bg-light" style="display: none">
+              <p class="fw-semibold mb-1">Da iPhone / iPad</p>
+              <p class="small text-secondary mb-2">
+                Tocca l'icona di condivisione nella barra inferiore e scegli
+                <strong>Aggiungi alla schermata Home</strong>.
+              </p>
+              <img
+                src="./images/safariMobileBar.webp"
+                class="img-fluid docs-screenshot"
+                alt="Barra condivisione Safari iPhone"
+              />
+            </div>
+
+            <div id="edge" class="border rounded-3 p-3 bg-light" style="display: none">
+              <p class="fw-semibold mb-1">Da Microsoft Edge</p>
+              <p class="small text-secondary mb-0">
+                Apri il menu in alto a destra → <em>App</em> →
+                <strong>Installa questo sito come app</strong>.
+              </p>
+            </div>
+          </section>
+
+          <!-- 2. Nuova Grafica, Tema e Mobile -->
+          <section id="interfaccia" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-grid-1x2 text-primary me-2"></i>2. Nuova Grafica, Tema Dark &amp; Esperienza Mobile
+            </h2>
+            <p class="text-secondary">
+              Dalla versione 5.0 tutta l'applicazione utilizza un design system unificato
+              ottimizzato per lavorare comodamente sia da desktop che da smartphone in magazzino:
+            </p>
+            <ul class="text-secondary small mb-3 d-flex flex-column gap-2">
+              <li>
+                <strong>Dashboard Home</strong>: pannello iniziale con accesso diretto tramite
+                card a <em>Giacenza</em>, <em>Movimenti</em>, <em>Articoli</em>,
+                <em>Postazioni</em>, <em>Stampe</em> (se abilitate) e <em>Impostazioni</em>.
+              </li>
+              <li>
+                <strong>Navigazione Mobile-First</strong>: su smartphone trovi una
+                <strong>barra inferiore fissa</strong> per passare con il pollice tra le
+                schermate principali, un menu <em>Offcanvas</em> laterale e filtri collassabili.
+              </li>
+              <li>
+                <strong>Tabelle adattive</strong>: su schermi piccoli le tabelle si
+                trasformano automaticamente in card leggibili senza scroll orizzontale.
+              </li>
+              <li>
+                <strong>Tema Chiaro / Scuro</strong>: il pulsante sole/luna nella barra in alto
+                adatta istantaneamente tutta l'interfaccia (incluse finestre modali e selettori).
+              </li>
+            </ul>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img
+                  src="./images/homeDashboard.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Dashboard Home desktop Armadillo WMS"
+                />
+              </div>
+              <div class="col-md-6">
+                <img
+                  src="./images/giacenzaDark.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Tema scuro (Dark Mode) Armadillo WMS"
+                />
+              </div>
+              <div class="col-6 col-md-4">
+                <img
+                  src="./images/homeMobile.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Home mobile con barra inferiore"
+                />
+              </div>
+              <div class="col-6 col-md-4">
+                <img
+                  src="./images/giacenzaMobile.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Giacenza mobile a card"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Scansione QR & Barcode -->
+          <section id="scansione-qr" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-qr-code-scan text-primary me-2"></i>3. Scansione Rapida QR Code &amp; Barcode
+            </h2>
+            <p class="text-secondary">
+              Il bottone rapido <strong>Scan / Scansiona</strong> è sempre disponibile nella barra
+              superiore, nella Home e dentro le pagine <em>Giacenza</em> e <em>Movimenti</em>.
+            </p>
+            <img
+              src="./images/scannerQr.webp"
+              class="img-fluid docs-screenshot mb-3"
+              alt="Modale scanner QR e barcode"
+            />
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">
+                    <i class="bi bi-camera me-1 text-primary"></i>Fotocamera o Pistola Barcode
+                  </h3>
+                  <p class="small text-secondary mb-0">
+                    Puoi inquadrare l'etichetta con la fotocamera posteriore (con controllo
+                    torcia e cambio fotocamera) oppure sparare direttamente con un lettore
+                    barcode USB/Bluetooth nel campo dedicato dentro la modale.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">
+                    <i class="bi bi-funnel me-1 text-primary"></i>Filtraggio Automatico
+                  </h3>
+                  <p class="small text-secondary mb-0">
+                    Se sei in <em>Giacenza</em> o <em>Movimenti</em> il filtro viene applicato
+                    subito senza ricaricare la pagina; dalle altre viste si apre direttamente
+                    <em>Giacenza</em> già filtrata.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <h3 class="h6 fw-bold">Formati riconosciuti</h3>
+            <ul class="small text-secondary mb-0">
+              <li>
+                <strong>QR etichette Armadillo</strong> (<code>&lt;idArticolo&gt;#&lt;idPostazione&gt;</code>):
+                filtra esattamente sia l'articolo che la postazione.
+              </li>
+              <li>
+                <strong>QR ZPL con prefisso troncato</strong>: riconosce la postazione e abbina
+                automaticamente l'articolo tra le giacenze presenti.
+              </li>
+              <li>
+                <strong>Codici testuali e Barcode 1D</strong> (Code 128, EAN-13, Code 39, ecc.):
+                ricerca per codice articolo (con selettore se ci sono più risultati) o nome
+                postazione.
+              </li>
+            </ul>
+          </section>
+
+          <!-- 4. Giacenza -->
+          <section id="giacenza" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-boxes text-primary me-2"></i>4. Giacenza
+            </h2>
+            <p class="text-secondary">
+              La vista principale operativa del magazzino consente di consultare, filtrare,
+              creare e movimentare le scorte presenti.
+            </p>
+            <img
+              src="./images/giacenza.webp"
+              class="img-fluid docs-screenshot mb-3"
+              alt="Schermata Giacenza Armadillo WMS"
+            />
+            <ul class="small text-secondary mb-0 d-flex flex-column gap-1">
+              <li>
+                <strong>Filtri di ricerca</strong>: selettori <em>Postazione</em> e
+                <em>Articolo</em> con ricerca paginata AJAX (e ordinamento cliccando sulle
+                intestazioni di colonna).
+              </li>
+              <li>
+                <strong>Nuova giacenza</strong>: seleziona postazione e articolo nei filtri,
+                inserisci la quantità iniziale nel riquadro dedicato e clicca <em>Aggiungi</em>.
+              </li>
+              <li>
+                <strong>Azioni rapide su ogni riga</strong>:
+                <strong>+/-</strong> (<em>Aggiungi/Rimuovi</em> con eventuale invio report e
+                stampa etichetta), <strong>Sposta</strong> (con ricerca paginata della
+                postazione di destinazione), <strong>Rettifica quantità</strong> ed
+                <strong>Elimina</strong>.
+              </li>
+              <li>
+                <strong>Invia Report &amp; Stampa</strong>: genera il CSV delle giacenze
+                filtrate via email oppure invia le etichette alla coda di stampa.
+              </li>
+            </ul>
+          </section>
+
+          <!-- 5. Movimenti & Analisi -->
+          <section id="movimenti" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-arrow-left-right text-primary me-2"></i>5. Movimenti di Magazzino &amp; Analisi
+            </h2>
+            <p class="text-secondary">
+              Ogni operazione eseguita sulle giacenze viene registrata automaticamente nello
+              storico movimenti, consultabile con filtri granulari e statistiche in tempo reale.
+            </p>
+            <ul class="small text-secondary mb-0 d-flex flex-column gap-1">
+              <li>
+                <strong>Filtri avanzati</strong>: intervallo date, tipo movimento
+                (<em>Creazione</em>, <em>Aggiunta</em>, <em>Rimozione</em>, <em>Rettifica</em>,
+                <em>Spostamento</em>, <em>Cancellazione</em>), persona di riferimento, articolo,
+                postazione (con ruolo <em>Origine</em> o <em>Destinazione</em>) e ricerca rapida.
+              </li>
+              <li>
+                <strong>KPI &amp; Dettaglio Analisi</strong>: riepilogo immediato di totale
+                movimenti, carichi, scarichi e spostamenti; aprendo
+                <em>Mostra dettagli</em> trovi Top 10 articoli movimentati, volumi per UdM,
+                attività per utente, ripartizione percentuale per tipo e andamento giornaliero.
+              </li>
+              <li>
+                <strong>Esporta CSV</strong>: scarica in un clic i movimenti corrispondenti ai
+                filtri applicati.
+              </li>
+            </ul>
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <img
+                  src="./images/movimenti.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Storico Movimenti di Magazzino"
+                />
+              </div>
+              <div class="col-md-6">
+                <img
+                  src="./images/movimentiAnalisi.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Analisi dettagliata sui movimenti"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Articoli -->
+          <section id="articoli" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-upc-scan text-primary me-2"></i>6. Articoli
+            </h2>
+            <p class="text-secondary">
+              Gestisci l'anagrafica completa degli articoli con codice, descrizione e unità di
+              misura (UdM). La ricerca istantanea filtra per codice o descrizione, la paginazione
+              mantiene la pagina fluida anche con cataloghi estesi e puoi esportare in CSV
+              l'elenco filtrato.
+            </p>
+            <img
+              src="./images/articoli.webp"
+              class="img-fluid docs-screenshot"
+              alt="Schermata Articoli Armadillo WMS"
+            />
+          </section>
+
+          <!-- 7. Postazioni -->
+          <section id="postazioni" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-geo-alt text-primary me-2"></i>7. Postazioni
+            </h2>
+            <p class="text-secondary">
+              Crea, rinomina, elimina e cerca rapidamente tutte le ubicazioni fisiche del
+              magazzino (scaffali, ripiani, corsie, reparti o sedi distaccate).
+            </p>
+            <img
+              src="./images/postazioni.webp"
+              class="img-fluid docs-screenshot"
+              alt="Schermata Postazioni Armadillo WMS"
+            />
+          </section>
+
+          <!-- 8. Stampe & Etichette -->
+          <section id="stampe" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-printer text-primary me-2"></i>8. Stampe &amp; Etichette Zebra
+            </h2>
+            <p class="text-secondary mb-3">
+              Per le aziende abilitate alla stampa (<code>canPrint</code>), è possibile inviare
+              etichette direttamente dalla pagina <em>Giacenza</em> o al momento dell'aggiunta
+              pezzi. Dalla sezione <strong>Stampe</strong> puoi verificare lo stato di ogni
+              richiesta (<em>In coda</em>, <em>Stampata</em>, <em>Errore</em> con eventuale
+              dettaglio). Ogni etichetta contiene codice articolo, descrizione, postazione e il
+              QR Code scansionabile.
+            </p>
+            <img
+              src="./images/stampe.webp"
+              class="img-fluid docs-screenshot"
+              alt="Schermata coda Stampe Armadillo WMS"
+            />
+          </section>
+
+          <!-- 9. Impostazioni, Account, Multi-Azienda & Backup -->
+          <section id="impostazioni" class="docs-card p-4">
+            <h2 class="h4 fw-bold mb-3">
+              <i class="bi bi-gear text-primary me-2"></i>9. Impostazioni, Account, Utenti &amp; Backup
+            </h2>
+            <p class="text-secondary">
+              Dal menu utente / icona ingranaggio accedi al pannello <strong>Impostazioni</strong>,
+              organizzato in quattro sezioni:
+            </p>
+            <img
+              src="./images/accountControlPanel.webp"
+              class="img-fluid docs-screenshot mb-3"
+              alt="Pannello Impostazioni Armadillo WMS"
+            />
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">Account</h3>
+                  <p class="small text-secondary mb-0">
+                    Visualizza nome ed email attuali, richiedi il cambio email o invia il link
+                    sicuro di reset password.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">Azienda (Multi-Azienda)</h3>
+                  <p class="small text-secondary mb-0">
+                    Passa rapidamente da un'azienda all'altra tra quelle associate al tuo
+                    account; gli utenti <code>ADMIN</code> possono anche rinominare l'azienda.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">Utenti (Admin)</h3>
+                  <p class="small text-secondary mb-0">
+                    Cerca tra gli utenti aziendali con paginazione, crea nuove utenze
+                    (<code>USER</code> o <code>ADMIN</code>) o rimuovi quelle non più attive.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100 bg-light">
+                  <h3 class="h6 fw-bold">Backup Database</h3>
+                  <p class="small text-secondary mb-0">
+                    Supporta backup automatici giornalieri e backup manuali su Google Drive per
+                    gli amministratori di sistema.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img
+                  src="./images/PopupCambioMail.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Cambio Email"
+                />
+              </div>
+              <div class="col-md-6">
+                <img
+                  src="./images/CambioPassPopUp.webp"
+                  class="img-fluid docs-screenshot"
+                  alt="Cambio Password"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer id="contatti" class="docs-footer py-5 mt-5">
+      <div class="container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img
+                src="./images/armadillo.webp"
+                loading="lazy"
+                alt="Logo Armadillo WMS"
+                height="36"
+              />
+              <span class="fw-bold text-white text-uppercase">Armadillo WMS</span>
+            </div>
+            <p class="small mb-0" style="max-width: 420px">
+              Contattaci per ulteriori informazioni o per creare un account di prova di 60 giorni.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <h6 class="text-uppercase fw-bold text-white mb-3">Contatti</h6>
+            <p class="small mb-1">
+              <i class="bi bi-geo-alt me-2"></i>Torre Boldone, BG 24020, IT
+            </p>
+            <p class="small mb-1">
+              <i class="bi bi-envelope me-2"></i
+              ><a href="mailto:armadillo.wms@gmail.com" class="text-reset text-decoration-none"
+                >armadillo.wms@gmail.com</a
+              >
+            </p>
+            <p class="small mb-0">
+              <i class="bi bi-telephone me-2"></i
+              ><a href="tel:+393457847632" class="text-reset text-decoration-none"
+                >+39 345 784 7632</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
     </footer>
+  </body>
 </html>
